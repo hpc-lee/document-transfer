@@ -1,0 +1,47 @@
+# document-transfer
+
+CUDA / GPU 编译 / CUTLASS / CUTE 相关技术文档资料仓库。
+
+## 目录结构
+
+```
+docs/
+├── cuda/                  # CUDA 编程指南
+│   ├── CUDA_C_Programming_Guide.pdf   # CUDA C 编程指南（官方 PDF）
+│   └── CUDA_C_Programming_Guide.txt   # 纯文本版
+├── gpu/                   # GPU 编译与优化
+│   ├── CUDA_C_Best_Practices_Guide.pdf / .txt   # CUDA C 最佳实践指南
+│   ├── PTX_ISA.pdf / .txt                        # PTX ISA 指令集文档
+├── compilation/           # 编译相关
+│   └── cuda-compiler-driver-nvcc.pdf    # nvcc 编译器驱动文档
+├── ncu/                   # NVIDIA Nsight Compute 性能分析工具
+│   ├── ncu_*_NsightCompute.txt         # NCU 用户指南（纯文本）
+│   ├── ncu_*_ProfilingGuide.txt/.pdf   # 性能分析指南
+│   └── ncu_latest_*.pdf                # PDF 版
+├── cutlass/               # CUTLASS（CUDA 线性代数模板库）
+│   ├── README.md / CHANGELOG.md / PUBLICATIONS.md ...
+│   └── media-docs/        # CUTLASS 官方 media/docs 文档（124 个 md/rst）
+├── cute/                  # CUTE（CUTLASS 的布局/张量抽象库）
+    ├── 00_quickstart.md   # 快速入门
+    ├── 01_layout.md       # 布局（Layout）
+    ├── 02_layout_algebra.md  # 布局代数
+    ├── 03_tensor.md       # 张量（Tensor）
+    ├── 04_algorithms.md   # 算法
+    ├── 0t_mma_atom.md     # MMA 原子操作
+    ├── 0x_gemm_tutorial.md# GEMM 教程
+    ├── 0y_predication.md  # 谓词（Predication）
+    └── 0z_tma_tensors.md  # TMA 张量（Hopper+）
+└── cudnn/                 # cuDNN / cuBLAS 集成参考
+    ├── CUTLASS_cuDNN_integration.cmake  # CUTLASS 中 cuDNN 集成配置
+    └── CUTLASS_cuBLAS_integration.cmake # CUTLASS 中 cuBLAS 集成配置
+```
+
+## 内容说明
+
+- **CUDA 编程指南**：CUDA C++ 编程模型、线程层次、内存层次、性能优化的权威文档。
+- **PTX ISA**：并行线程执行（Parallel Thread Execution）指令集完整规范。
+- **NCU 文档**：NVIDIA Nsight Compute 性能分析工具的使用与 Profiling 指南。
+- **CUTLASS**：NVIDIA 的开源 CUDA 模板库，提供高性能 GEMM/卷积的模板化实现，是 flash-attention 等高性能算子的重要参考。
+- **CUTE**：CUTLASS 的布局与张量抽象层，用于描述 GPU 内存布局（Layout）、张量（Tensor）和 MMA 原子操作，是现代 CUDA 内核开发（特别是 tensor core 编程）的核心概念库。
+
+材料主要来自 NVIDIA 官方文档（docs.nvidia.com）与 NVIDIA/cutlass 仓库。
