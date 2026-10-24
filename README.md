@@ -35,12 +35,22 @@ docs/
     ├── CUTLASS_cuDNN_integration.cmake  # CUTLASS 中 cuDNN 集成配置
     └── CUTLASS_cuBLAS_integration.cmake # CUTLASS 中 cuBLAS 集成配置
 
-papers/                    # LLM/Agent 驱动 kernel 生成与优化最新论文（44 篇，2026 年 6-9 月）
+papers/                    # LLM/Agent 驱动 kernel 生成与优化论文（108 篇，2026 年 6-10 月）
 ├── 2606.*.pdf             # 2026 年 6 月（11 篇）
-├── 2607.*.pdf             # 2026 年 7 月（15 篇）
-├── 2608.*.pdf             # 2026 年 8 月（15 篇）
-└── 2609.*.pdf             # 2026 年 9 月（3 篇）
+├── 2607.*.pdf             # 2026 年 7 月
+├── 2608.*.pdf             # 2026 年 8 月
+├── 2609.*.pdf             # 2026 年 9 月
+└── 2610.*.pdf             # 2026 年 10 月（最新）
 ```
+
+### papers/ 论文覆盖方向
+
+- **CUDA 算子生成与优化**：CUDA-Harness、CAKE、AsmEvo、KernelZero、KernelOPT
+- **Triton 算子**：RealisticTritonBench、AI as a Compiler（绕过 Triton 编译器）、Trident、TileBench
+- **DSL / Tile 抽象**：TileCas、A Simplified Layout Algebra for GPU Kernels、TileSight
+- **CUTLASS / CuTe**：CuTeGen、Hardware-Aware Features for CUTLASS Kernel Selection
+- **Benchmark**：KernelGenBench、PTXBench、MetaKernelBench、D2K-Bench、EdgeKernelBench
+- **验证与正确性**：Proving LLM-Generated GPU Kernels Correct and Safe、RESOLVE
 
 ## 内容说明
 
