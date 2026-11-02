@@ -44,13 +44,22 @@ papers/                    # LLM/Agent 驱动 kernel 生成与优化论文（108
 ```
 
 ### papers/ 论文覆盖方向
-
 - **CUDA 算子生成与优化**：CUDA-Harness、CAKE、AsmEvo、KernelZero、KernelOPT
 - **Triton 算子**：RealisticTritonBench、AI as a Compiler（绕过 Triton 编译器）、Trident、TileBench
 - **DSL / Tile 抽象**：TileCas、A Simplified Layout Algebra for GPU Kernels、TileSight
 - **CUTLASS / CuTe**：CuTeGen、Hardware-Aware Features for CUTLASS Kernel Selection
 - **Benchmark**：KernelGenBench、PTXBench、MetaKernelBench、D2K-Bench、EdgeKernelBench
 - **验证与正确性**：Proving LLM-Generated GPU Kernels Correct and Safe、RESOLVE
+
+## books/ 书籍
+
+| 文件 | 页数 | 说明 |
+|------|------|------|
+| `Machine-Learning-Systems-Vol1.pdf` | 1493 | Harvard CS249r《Introduction to Machine Learning Systems》—— AI 系统基础 |
+| `Machine-Learning-Systems-Vol2.pdf` | 1686 | Harvard CS249r《Scaling Machine Learning Systems》—— 规模化系统 |
+| `Hermes-Agent橙皮书2.0.pdf` | 122 | 《Hermes Agent 从入门到精通》—— Nous Research 开源 Agent 框架实战 |
+
+来源：[harvard-edge/cs249r_book](https://github.com/harvard-edge/cs249r_book)（mlsysbook.ai）、[alchaincyf/hermes-agent-orange-book](https://github.com/alchaincyf/hermes-agent-orange-book)。
 
 ## 内容说明
 
