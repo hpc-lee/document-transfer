@@ -41,6 +41,16 @@ papers/                    # LLM/Agent 驱动 kernel 生成与优化论文（108
 ├── 2608.*.pdf             # 2026 年 8 月
 ├── 2609.*.pdf             # 2026 年 9 月
 └── 2610.*.pdf             # 2026 年 10 月（最新）
+
+books/                     # 书籍
+├── Machine-Learning-Systems-Vol1.pdf    # Harvard CS249r Vol1（1493 页）
+├── Machine-Learning-Systems-Vol2.pdf    # Harvard CS249r Vol2（1686 页）
+└── Hermes-Agent橙皮书2.0.pdf             # Hermes Agent 实战指南（122 页）
+
+research/                  # 专题调研报告（Markdown + Word）
+├── agent-survey/          # Agent 架构深度调研（5 个 Agent × 12 维度）
+├── embodied-ai/           # 无问芯穹具身智能调研（4 个开源项目）
+└── cuda-bucketing/        # CUDA 算子 Shape 分桶调研（13 类算子）
 ```
 
 ### papers/ 论文覆盖方向
@@ -60,6 +70,46 @@ papers/                    # LLM/Agent 驱动 kernel 生成与优化论文（108
 | `Hermes-Agent橙皮书2.0.pdf` | 122 | 《Hermes Agent 从入门到精通》—— Nous Research 开源 Agent 框架实战 |
 
 来源：[harvard-edge/cs249r_book](https://github.com/harvard-edge/cs249r_book)（mlsysbook.ai）、[alchaincyf/hermes-agent-orange-book](https://github.com/alchaincyf/hermes-agent-orange-book)。
+
+## research/ 调研报告
+
+本目录收录自行完成的专题调研文档（Markdown + Word 双版本）。
+
+### research/agent-survey/ — Agent 架构深度调研
+
+对 5 个主流 Agent 的 12 维度横向对比（Claude Code / Hermes Agent / Codex CLI / DeepSeek Harness / Pi）。
+
+| 文件 | 内容 |
+|------|------|
+| `01-架构对比报告.md` | 维度 1-10：定位、生态、技术栈、模型、Harness 核心、工具权限、多 Agent、能力、体验、成本 |
+| `02-速查对比表.md` | 6 张速查对比表 |
+| `03-架构哲学与AVO迁移.md` | 维度 11-12：四种架构哲学对比 + AVO 项目可迁移清单 |
+| `README.md` | 总索引与核心结论 |
+
+核心发现：四种架构哲学（大而全 / 安全优先 / 极简 / 插件化），以及 Pi 的会话树、DSH 的可替换 agent-loop、Hermes 的压缩不变量三大设计。
+
+### research/embodied-ai/ — 无问芯穹具身智能调研
+
+无问芯穹（Infinigence AI）具身智能开源生态的四个核心项目（GitHub 组织 `RLinf`）。
+
+| 文件 | 内容 |
+|------|------|
+| `无问芯穹具身智能调研.md` | 全景分析：RLinf（RL 训练基础设施）、RPent（递归物理 Agent）、ApxInf-robo（Rust 边缘推理）、RLark（云原生编排） |
+
+核心发现：四层架构（训练→Agent→推理→云平台）；RPent 的「Harness VLA」思路（冻结 VLA + 记忆引导 Agent，RoboTwin 48%→72%）；ApxInf 的 Agentically optimized CUDA Kernels。
+
+### research/cuda-bucketing/ — CUDA 算子 Shape 分桶调研
+
+针对 kernel 级算子开发中"按输入 shape 分桶、分派不同 kernel 路径"的系统调研。
+
+| 文件 | 内容 |
+|------|------|
+| `CUDA-Shape分桶调研.md` | GEMM 的五条分桶判据（并行度、波次量化、K 迭代、算术强度、对齐） |
+| `CUDA算子类型分桶全面调研.md` | 13 类算子的分桶方案（GEMM/Conv/Attention/Reduce/Scan/Sort/Elementwise/Norm/Gather/Sparse/MoE/FFT） |
+| `CUDA分桶策略网络资料补充.md` | CUB/Triton 源码实证 + arXiv 论文（CUTLASS kernel selection、Seer） |
+| `官方CUDA库生产分桶策略.md` | cuDNN/cuBLAS/CUTLASS/CUB 四个官方库的生产级分桶实践 |
+
+核心发现：生产库的分桶**一半以上是"过滤"而非"排序"**（layout/dtype/结构/workspace/确定性五道硬约束）；cuBLAS heuristics cache 参数（8192 条、1KB/条、LRU）；CUB reduce 只用两档；NVIDIA 官方启发式并非最优（实测比学习型选择器差 64.2%）。
 
 ## 内容说明
 
