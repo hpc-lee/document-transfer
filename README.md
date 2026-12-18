@@ -42,7 +42,8 @@ papers/                    # LLM/Agent 驱动 kernel 生成与优化论文（151
 ├── 2609.*.pdf             # 2026 年 9 月
 ├── 2610.*.pdf             # 2026 年 10 月
 ├── 2611.*.pdf             # 2026 年 11 月（17 篇）
-└── 2612.*.pdf             # 2026 年 12 月（最新，19 篇）
+├── 2612.*.pdf             # 2026 年 12 月（最新，19 篇）
+└── rua/                   # RUA（Robot-Use Agent，具身智能）论文 58 篇（含 6 篇综述，2026 年 8-12 月）
 
 books/                     # 书籍
 ├── Machine-Learning-Systems-Vol1.pdf    # Harvard CS249r Vol1（1493 页）
@@ -62,6 +63,19 @@ research/                  # 专题调研报告（Markdown + Word）
 - **CUTLASS / CuTe**：CuTeGen、Hardware-Aware Features for CUTLASS Kernel Selection
 - **Benchmark**：KernelGenBench、PTXBench、MetaKernelBench、D2K-Bench、EdgeKernelBench
 - **验证与正确性**：Proving LLM-Generated GPU Kernels Correct and Safe、RESOLVE
+- **RUA / 具身智能**：见 `papers/rua/`（下述）
+
+### papers/rua/ — RUA（Robot-Use Agent）论文 58 篇
+
+**RUA = Robot-Use Agent**：把预训练视觉语言模型（VLM）扩展为多轮控制器的具身智能体，通过「使用」机器人（调用技能 / 生成代码 / 操作接口）完成长时程操作任务，区别于 VLA（Vision-Language-Action）直接输出动作策略。方向文献集中在 2026 年 9–12 月，尚无独立综述。
+
+| 内容 | 篇数 | 说明 |
+|---|---|---|
+| 综述 / Survey | 6 | Agentic Robotics: A Functional Perspective（2611.39572）、Toward Agentic Robotics: Harness 设计大规模研究（2611.34778）、Physical AI Survey（2610.21171）、World-Action Models Survey（2609.16074）、Weights or Skills? Survey（2608.01851）、Recursive Self-Improvement in Embodied Agents（2612.06775）|
+| 研究论文 | 52 | Native-RUA、RUABench、StreamRUA、Bayesian-RUA、Nav-RUA、PyRUA-Coder、Unified-RUA、SpecRUA、MobileRUA、FlashRUA、RUAcc-3D、e2RUA、Fast-RUA、JustRUA、OpenRUA、RUIBench、Toward Agentic Robotics、Robota-RSI、SEEK、GrimoDex 等 |
+| 索引 | — | 见 `papers/rua/README.md`（含全部 58 篇的 arXiv 编号、日期、标题与方向归类）|
+
+主要方向：RUA 系统与模型 / Benchmark 与评测 / 训练与自进化 / 接口·Harness·芯片-云边协同。
 
 ## books/ 书籍
 
